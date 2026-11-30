@@ -32,6 +32,7 @@ func enter() -> void:
     if !dash_cooldown_timer.is_stopped():
         finished.emit(&"walk")
     else:
+        character.velocity.y = 0.0
         dash_timer.start(dash_time)
         dash_sound.play()
         character.sum_stamina(-dash_stamina_cost)
@@ -53,7 +54,7 @@ func update(delta: float) -> void:
         - character.h_speed_limit * speed_multiplier,
         character.h_speed_limit * speed_multiplier
     )
-    character._apply_movement(delta)
+    character.move_and_slide()
 
 
 func _on_dash_timer_timeout() -> void:
