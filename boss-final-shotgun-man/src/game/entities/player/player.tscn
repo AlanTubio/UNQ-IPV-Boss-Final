@@ -207,6 +207,7 @@ state_id = &"walk"
 
 [node name="Jump" type="Node" parent="StateMachine" unique_id=601166284]
 script = ExtResource("6_jump")
+jump_buffer_time = 0.3
 state_id = &"jump"
 
 [node name="WallTimer" type="Timer" parent="StateMachine/Jump" unique_id=65058464]
