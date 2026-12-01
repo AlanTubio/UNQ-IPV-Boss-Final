@@ -54,6 +54,9 @@ var stamina: float = max_stamina
 @export var hit_invulnerability_time: float = 0.5
 @export var hit_flash_duration: float = 0.08
 
+@export var parry_hits_to_heal: int = 5
+var parry_hit_count: int = 0
+
 @onready var hit_sound: AudioStreamPlayer2D = $HitSound
 
 var projectile_container: Node
@@ -255,7 +258,12 @@ func _update_passive_prop(
 	set(property, amount)
 	updated_signal.emit(amount, max_amount)
 
-
+func register_parry_hit() -> void:
+	parry_hit_count += 1
+	if parry_hit_count >= parry_hits_to_heal:
+		parry_hit_count = 0
+		notify_hit(1)
+		
 # El llamado a remove final
 func _remove() -> void:
 	set_physics_process(false)

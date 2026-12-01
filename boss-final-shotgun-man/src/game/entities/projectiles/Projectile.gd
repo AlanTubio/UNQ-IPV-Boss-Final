@@ -80,4 +80,6 @@ func _on_projectile_animation_finished(animation_name: StringName) -> void:
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body.has_method("notify_hit"):
 		body.notify_hit(-damage)
+		if parried and GameState.current_player:
+			GameState.current_player.register_parry_hit()
 	remove()

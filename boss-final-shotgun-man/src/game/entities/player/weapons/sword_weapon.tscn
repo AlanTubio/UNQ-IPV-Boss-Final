@@ -217,6 +217,6 @@ stream = ExtResource("6_spjy8")
 
 [node name="ParrySound" type="AudioStreamPlayer2D" parent="." unique_id=637459495]
 stream = ExtResource("7_uwab8")
-volume_db = -5.72
+volume_db = -9.88
 
 [connection signal="area_entered" from="SwordPivot/CutArea" to="." method="_on_cut_area_area_entered"]
