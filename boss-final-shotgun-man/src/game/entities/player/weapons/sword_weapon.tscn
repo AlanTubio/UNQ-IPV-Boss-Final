@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://vjebtjul2b4b" path="res://assets/sound/07_human_atk_sword_3.wav" id="4_18t6r"]
 [ext_resource type="AudioStream" uid="uid://ctwc6daug2gul" path="res://assets/sound/26_sword_hit_2.wav" id="5_18t6r"]
 [ext_resource type="AudioStream" uid="uid://tn84av7yyiel" path="res://assets/sound/26_sword_hit_3.wav" id="6_spjy8"]
+[ext_resource type="AudioStream" uid="uid://dx71u1ab3fltm" path="res://assets/sound/parry-ultrakill.mp3" id="7_uwab8"]
 
 [sub_resource type="Animation" id="Animation_qy3lo"]
 length = 0.001
@@ -194,7 +195,8 @@ vframes = 2
 frame = 8
 
 [node name="CutArea" type="Area2D" parent="SwordPivot" unique_id=801427334]
-collision_mask = 10
+collision_layer = 0
+collision_mask = 26
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SwordPivot/CutArea" unique_id=25902780]
 position = Vector2(52.732132, -31.999989)
@@ -212,3 +214,9 @@ stream = ExtResource("5_18t6r")
 
 [node name="EnemyHitSound" type="AudioStreamPlayer2D" parent="." unique_id=1599253751]
 stream = ExtResource("6_spjy8")
+
+[node name="ParrySound" type="AudioStreamPlayer2D" parent="." unique_id=637459495]
+stream = ExtResource("7_uwab8")
+volume_db = -5.72
+
+[connection signal="area_entered" from="SwordPivot/CutArea" to="." method="_on_cut_area_area_entered"]

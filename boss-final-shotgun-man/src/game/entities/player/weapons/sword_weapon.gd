@@ -9,8 +9,8 @@ signal wall_hit()
 @onready var attack_sound: AudioStreamPlayer2D = $AttackSound
 @onready var wall_hit_sound: AudioStreamPlayer2D = $WallHitSound
 @onready var enemy_hit_sound: AudioStreamPlayer2D = $EnemyHitSound
+@onready var parry_sound: AudioStreamPlayer2D = $ParrySound
 
-## Daño aplicado por cada espadazo.
 @export var sword_damage: int = 20
 
 
@@ -59,3 +59,11 @@ func _on_cut_area_body_entered(body: Node) -> void:
 	elif body is CollisionObject2D and body.collision_layer & 2:
 		wall_hit_sound.play()
 		wall_hit.emit()
+
+
+func _on_cut_area_area_entered(area: Area2D) -> void:
+	var projectile := area.get_parent() as Projectile
+	if projectile:
+		var dir := (get_global_mouse_position() - projectile.global_position).normalized()
+		projectile.parry(dir)
+		parry_sound.play()

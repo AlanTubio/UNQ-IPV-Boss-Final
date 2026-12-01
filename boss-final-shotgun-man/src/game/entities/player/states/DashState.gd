@@ -59,7 +59,9 @@ func update(delta: float) -> void:
 
 func _on_dash_timer_timeout() -> void:
     character._handle_move_input(get_physics_process_delta_time())
-    if character.h_movement_direction == 0:
+    if not character.is_on_floor_raycasted():
+        finished.emit(&"jump")
+    elif character.h_movement_direction == 0:
         finished.emit(&"idle")
     else:
         finished.emit(&"walk")

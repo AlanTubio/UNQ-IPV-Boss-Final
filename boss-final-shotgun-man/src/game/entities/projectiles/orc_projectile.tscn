@@ -211,6 +211,7 @@ wait_time = 2.0
 libraries/ = SubResource("AnimationLibrary_7681q")
 
 [node name="HitBox" parent="." index="2" unique_id=1857322753]
+collision_layer = 16
 collision_mask = 7
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" index="0" unique_id=642756521]

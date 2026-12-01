@@ -75,6 +75,8 @@ pause_menu={
 2d_physics/layer_1="Piso"
 2d_physics/layer_2="Pared"
 2d_physics/layer_3="Jugador"
+2d_physics/layer_4="enemigo"
+2d_physics/layer_5="proyectil"
 
 [physics]
 

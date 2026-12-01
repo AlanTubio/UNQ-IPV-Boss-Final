@@ -17,7 +17,6 @@ var _wall_jump_tween: Tween
 
 
 func enter() -> void:
-	jump_sound.play()
 	if resume_after_dash and not character.is_on_floor():
 		resume_after_dash = false
 		if character.velocity.y > 0:
@@ -31,6 +30,7 @@ func enter() -> void:
 	jumps = 1
 	has_used_wall_jump = false
 	can_wall_jump = false
+	jump_sound.play()
 	character.velocity.y = - character.jump_speed
 	character._play_animation(&"jump")
 

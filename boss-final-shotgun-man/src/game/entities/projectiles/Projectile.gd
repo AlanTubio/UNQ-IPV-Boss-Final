@@ -11,10 +11,11 @@ class_name Projectile
 
 @export var damage: int = 1
 @export var velocity: float = 800.0
+@export var parry_speed_multiplier: float = 1.5
 
 var direction: Vector2
 var removed: bool = false
-
+var parried: bool = false
 
 func initialize(spawn_position: Vector2, shoot_direction: Vector2) -> void:
 	self.direction = shoot_direction
@@ -55,6 +56,16 @@ func remove() -> void:
 	## a una animación de golpe.
 	projectile_animations.play("hit")
 
+func parry(new_direction: Vector2) -> void:
+	if removed or parried:
+		return
+	parried = true
+	direction = new_direction.normalized()
+	rotation = direction.angle()
+	velocity *= parry_speed_multiplier
+	damage = 20
+	hitbox.collision_mask = (hitbox.collision_mask & ~4) | 8
+	lifetime_timer.start()
 
 ## Esta función se llamaría desde "hit" al terminar la animación
 func _remove() -> void:
