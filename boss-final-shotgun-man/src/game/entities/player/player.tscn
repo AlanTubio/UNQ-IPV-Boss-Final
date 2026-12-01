@@ -17,6 +17,7 @@
 [ext_resource type="AudioStream" uid="uid://dwymn38ybtexc" path="res://assets/sound/16_human_walk_stone_2.wav" id="13_43yjs"]
 [ext_resource type="AudioStream" uid="uid://cu74mwd16p8si" path="res://assets/sound/12_human_jump_1.wav" id="14_o4lmx"]
 [ext_resource type="AudioStream" uid="uid://b5423q17qbcb3" path="res://assets/sound/hit2.wav" id="17_8oqwk"]
+[ext_resource type="AudioStream" uid="uid://5eptrn44usg2" path="res://assets/sound/healing_sound.mp3" id="18_el2od"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dp851"]
 radius = 16.0
@@ -299,6 +300,10 @@ stream = ExtResource("13_43yjs")
 
 [node name="HitSound" type="AudioStreamPlayer2D" parent="." unique_id=704388491]
 stream = ExtResource("17_8oqwk")
+volume_db = -8.0
+
+[node name="HealSound" type="AudioStreamPlayer2D" parent="." unique_id=333459806]
+stream = ExtResource("18_el2od")
 volume_db = -8.0
 
 [connection signal="timeout" from="StateMachine/Jump/WallTimer" to="StateMachine/Jump" method="_on_wall_timer_timeout"]

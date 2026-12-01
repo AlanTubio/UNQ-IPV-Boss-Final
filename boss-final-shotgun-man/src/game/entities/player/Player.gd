@@ -58,6 +58,7 @@ var stamina: float = max_stamina
 var parry_hit_count: int = 0
 
 @onready var hit_sound: AudioStreamPlayer2D = $HitSound
+@onready var heal_sound: AudioStreamPlayer2D = $HealSound
 
 var projectile_container: Node
 var h_movement_direction: int = 0
@@ -182,6 +183,8 @@ func notify_hit(amount: int = 1) -> void:
 		hit_invulnerability_left = hit_invulnerability_time
 		hit_sound.play()
 		_play_hit_feedback()
+	elif amount > 0 and not dead and hp < max_hp:
+		heal_sound.play()
 	hit.emit(amount)
 
 
@@ -263,7 +266,7 @@ func register_parry_hit() -> void:
 	if parry_hit_count >= parry_hits_to_heal:
 		parry_hit_count = 0
 		notify_hit(1)
-		
+
 # El llamado a remove final
 func _remove() -> void:
 	set_physics_process(false)

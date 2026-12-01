@@ -219,4 +219,8 @@ stream = ExtResource("6_spjy8")
 stream = ExtResource("7_uwab8")
 volume_db = -9.88
 
+[node name="AttackCooldown" type="Timer" parent="." unique_id=160676046]
+wait_time = 0.6
+one_shot = true
+
 [connection signal="area_entered" from="SwordPivot/CutArea" to="." method="_on_cut_area_area_entered"]

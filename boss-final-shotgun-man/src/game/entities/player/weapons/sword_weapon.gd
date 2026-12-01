@@ -10,6 +10,7 @@ signal wall_hit()
 @onready var wall_hit_sound: AudioStreamPlayer2D = $WallHitSound
 @onready var enemy_hit_sound: AudioStreamPlayer2D = $EnemyHitSound
 @onready var parry_sound: AudioStreamPlayer2D = $ParrySound
+@onready var attack_cooldown_timer: Timer = $AttackCooldown
 
 @export var sword_damage: int = 20
 
@@ -36,11 +37,15 @@ func update_weapon(_delta: float, _character: Node, can_attack: bool = true) -> 
 	if attacks_anim.is_playing() && attacks_anim.current_animation != &"RESET":
 		return
 
+	if not attack_cooldown_timer.is_stopped():
+		return
+
 	if Input.is_action_just_pressed(&"attack_weapon1"):
 		if get_global_mouse_position().x < global_position.x:
 			sword_pivot.scale.x = -1.0
 		else:
 			sword_pivot.scale.x = 1.0
+		attack_cooldown_timer.start()
 		attack_sound.play()
 		attacks_anim.play(&"cut")
 
@@ -67,3 +72,4 @@ func _on_cut_area_area_entered(area: Area2D) -> void:
 		var dir := (get_global_mouse_position() - projectile.global_position).normalized()
 		projectile.parry(dir)
 		parry_sound.play()
+		attack_cooldown_timer.stop()
