@@ -56,11 +56,11 @@ func remove() -> void:
 	## a una animación de golpe.
 	projectile_animations.play("hit")
 
-func parry(new_direction: Vector2) -> void:
+func parry() -> void:
 	if removed or parried:
 		return
 	parried = true
-	direction = new_direction.normalized()
+	direction = -direction.normalized()
 	rotation = direction.angle()
 	velocity *= parry_speed_multiplier
 	damage = 20
@@ -80,6 +80,6 @@ func _on_projectile_animation_finished(animation_name: StringName) -> void:
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body.has_method("notify_hit"):
 		body.notify_hit(-damage)
-		if parried and GameState.current_player:
+		if parried and body is Enemy and GameState.current_player:
 			GameState.current_player.register_parry_hit()
 	remove()

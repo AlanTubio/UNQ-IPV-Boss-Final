@@ -52,4 +52,18 @@ offset_bottom = 25.0
 theme_override_fonts/font = ExtResource("3_85cfu")
 text = "00:00"
 
+[node name="ParryProgress" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 16.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.62352943, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.95, 0.9, 0.75, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_85cfu")
+theme_override_font_sizes/font_size = 7
+text = "HIT 0/5"
+horizontal_alignment = 0
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

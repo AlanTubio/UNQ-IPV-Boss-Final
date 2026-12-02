@@ -69,7 +69,6 @@ func _on_cut_area_body_entered(body: Node) -> void:
 func _on_cut_area_area_entered(area: Area2D) -> void:
 	var projectile := area.get_parent() as Projectile
 	if projectile:
-		var dir := (get_global_mouse_position() - projectile.global_position).normalized()
-		projectile.parry(dir)
+		projectile.parry()
 		parry_sound.play()
 		attack_cooldown_timer.stop()

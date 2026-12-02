@@ -16,11 +16,12 @@
 [ext_resource type="PackedScene" uid="uid://cgf8nxut0nbdv" path="res://src/game/ui/VictoryMenu.tscn" id="8_sdah7"]
 [ext_resource type="PackedScene" uid="uid://87upwficjeky" path="res://src/game/entities/enemies/orcShaman/orc_shaman.tscn" id="8_tbcyw"]
 [ext_resource type="AudioStream" uid="uid://dwovd8cicnuy6" path="res://assets/sound/background/Dark 1.ogg" id="10_5e013"]
-[ext_resource type="PackedScene" path="res://src/game/ui/tutorial/hint_move.tscn" id="11_hint_move"]
-[ext_resource type="PackedScene" path="res://src/game/ui/tutorial/hint_jump.tscn" id="11_hint_jump"]
-[ext_resource type="PackedScene" path="res://src/game/ui/tutorial/hint_double_jump.tscn" id="11_hint_double_jump"]
-[ext_resource type="PackedScene" path="res://src/game/ui/tutorial/hint_wall_jump.tscn" id="11_hint_wall_jump"]
-[ext_resource type="PackedScene" path="res://src/game/ui/tutorial/hint_shotgun.tscn" id="11_hint_shotgun"]
+[ext_resource type="PackedScene" uid="uid://crobngs1wj21p" path="res://src/game/ui/tutorial/hint_double_jump.tscn" id="11_hint_double_jump"]
+[ext_resource type="PackedScene" uid="uid://2sdqdp1wmh1j" path="res://src/game/ui/tutorial/hint_jump.tscn" id="11_hint_jump"]
+[ext_resource type="PackedScene" uid="uid://deqcdogiji7g6" path="res://src/game/ui/tutorial/hint_move.tscn" id="11_hint_move"]
+[ext_resource type="PackedScene" uid="uid://bp63fdx60pri2" path="res://src/game/ui/tutorial/hint_parry.tscn" id="11_hint_parry"]
+[ext_resource type="PackedScene" uid="uid://dg7roiblqgm80" path="res://src/game/ui/tutorial/hint_shotgun.tscn" id="11_hint_shotgun"]
+[ext_resource type="PackedScene" uid="uid://b28o3nhok8378" path="res://src/game/ui/tutorial/hint_wall_jump.tscn" id="11_hint_wall_jump"]
 [ext_resource type="PackedScene" uid="uid://co7f3nqdhb5yr" path="res://src/game/entities/enemies/necromancer/necromancer.tscn" id="14_5rc6s"]
 [ext_resource type="AudioStream" uid="uid://1ntpkuqujb83" path="res://assets/sound/background/Action 2.ogg" id="19_d1krm"]
 
@@ -177,6 +178,9 @@ position = Vector2(320, 480)
 
 [node name="HintShotgun" parent="TutorialTriggers" unique_id=2010001015 instance=ExtResource("11_hint_shotgun")]
 position = Vector2(320, -500)
+
+[node name="HintParry" parent="TutorialTriggers" unique_id=30901210 instance=ExtResource("11_hint_parry")]
+position = Vector2(-201, -504)
 
 [node name="Goal" parent="." unique_id=1125136970 instance=ExtResource("5_guohj")]
 position = Vector2(333, -5613)
