@@ -16,7 +16,7 @@ signal healed(amount: int)
 signal hp_changed(current_hp: int, max_hp: int)
 signal mana_changed(current_mana, max_mana)
 signal stamina_changed(current_stamina, max_stamina)
-signal parry_progress_changed(count: int, required: int)
+signal parry_progress_changed(count: int)
 ## Señal emitida al morir
 @warning_ignore("unused_signal")
 signal died()
@@ -264,7 +264,7 @@ func _update_passive_prop(
 
 func register_parry_hit() -> void:
 	parry_hit_count += 1
-	parry_progress_changed.emit(parry_hit_count, parry_hits_to_heal)
+	parry_progress_changed.emit(parry_hit_count)
 	if parry_hit_count >= parry_hits_to_heal:
 		parry_hit_count = 0
 		notify_hit(1)

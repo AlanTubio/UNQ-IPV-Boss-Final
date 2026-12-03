@@ -32,8 +32,8 @@ func _on_current_player_changed(player: Player) -> void:
 	_on_hp_changed(player.hp, player.max_hp)
 
 
-func _on_parry_progress_changed(count: int, required: int) -> void:
-	parry_progress_label.text = "HIT %d/%d" % [count, required]
+func _on_parry_progress_changed(count: int) -> void:
+	parry_progress_label.text = "HIT %d" % count
 	parry_progress_label.modulate.a = 1.0
 	parry_progress_label.show()
 

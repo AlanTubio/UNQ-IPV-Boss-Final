@@ -6,7 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://dxjibr6adoays" path="res://assets/sound/ui/UI Message Appear 01.wav" id="4_sound"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
-size = Vector2(741, 213)
+size = Vector2(317, 95.75)
 
 [node name="HintParry" type="Area2D" unique_id=176183292]
 collision_layer = 0
@@ -14,16 +14,16 @@ collision_mask = 4
 script = ExtResource("1_script")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1580703580]
-position = Vector2(537, -28)
+position = Vector2(38.5, 19.125)
 shape = SubResource("RectangleShape2D_trigger")
 
 [node name="Prompt" type="Control" parent="." unique_id=894993036]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -155.0
-offset_top = -135.0
-offset_right = 155.0
-offset_bottom = -18.0
+offset_left = -77.0
+offset_top = -148.0
+offset_right = 171.0
+offset_bottom = -29.0
 mouse_filter = 2
 
 [node name="Background" type="NinePatchRect" parent="Prompt" unique_id=452460917]
@@ -31,6 +31,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_frame")
@@ -55,9 +57,9 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 theme_override_fonts/font = ExtResource("3_font")
-theme_override_font_sizes/font_size = 15
-text = "¡Usá la espada para devolver los proyectiles al monstruo!
-Cada 5 proyectiles devueltos que golpeen al monstruo, recuperás 1 corazón."
+theme_override_font_sizes/font_size = 17
+text = "Devolvé proyectiles con la espada.
+ Cada 5 golpes al monstruo, recuperás 1 corazón."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
